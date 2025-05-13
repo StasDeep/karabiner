@@ -149,8 +149,8 @@ const rules: KarabinerRules[] = [
     f: app("Finder"),
     g: app("ChatGPT"),
     l: app("Calendar"),
-    // v = "V"irtual
-    v: app('Gather'),
+    h: app("Photos"),
+    z: app('zoom.us'),
     // m = "M"usic
     m: app("Spotify"),
     // x = "X"HR
@@ -162,6 +162,8 @@ const rules: KarabinerRules[] = [
       e: open("https://mail.google.com"),
     },
     r: {
+      // po"M"odoro
+      m: open("raycast://extensions/asubbotin/pomodoro/pomodoro-control-timer"),
       e: open("raycast://extensions/bgnfu7re/craftdocs/search"),
       c: open("raycast://extensions/mooxl/coffee/caffeinate"),
       x: open("raycast://extensions/mooxl/coffee/decaffeinate"),
@@ -171,6 +173,7 @@ const rules: KarabinerRules[] = [
       w: open("raycast://script-commands/windows-setup"),
       o: open("raycast://extensions/stanislau/totp/get-otp"),
       d: open("raycast://extensions/raycast/system/toggle-system-appearance"),
+      l: open("raycast://extensions/timothy_boye/open-folders/downloads"),
     },
     // w = "Window"
     w: {
@@ -179,6 +182,7 @@ const rules: KarabinerRules[] = [
       l: open("-g raycast://extensions/raycast/window-management/almost-maximize"),
       m: open("-g raycast://extensions/raycast/window-management/maximize"),
       c: open("-g raycast://extensions/raycast/window-management/center"),
+      f: open("-g raycast://extensions/raycast/window-management/toggle-fullscreen"),
     },
     1: {
       to: [
