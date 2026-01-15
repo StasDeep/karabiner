@@ -136,27 +136,59 @@ const rules: KarabinerRules[] = [
       }
     ]
   },
+  {
+    "description": "ChatGPT: Cmd+Shift+O to Cmd+N",
+    "manipulators": [
+      {
+        "type": "basic",
+        "from": {
+          "key_code": "o",
+          "modifiers": {
+            "mandatory": ["command", "shift"]
+          }
+        },
+        "to": [
+          {
+            "key_code": "n",
+            "modifiers": ["command"]
+          }
+        ],
+        "conditions": [
+          {
+            "type": "frontmost_application_if",
+            "bundle_identifiers": [
+              "^com\\.openai\\.chat$"
+            ]
+          }
+        ]
+      }
+    ]
+  },
   ...createHyperSubLayers({
     c: app('Cursor'),
     // n = "N"otes
     n: app('Craft'),
-    t: app("iTerm"),
+    // t = "T"ransformer
+    t: app("ChatGPT"),
     q: app("iTerm"),
-    e: app("Telegram"),
-    s: app("Slack"),
+    e: app("Telegram 2"),
+    b: app("GarageBand"),
+    // d: app('IntelliJ IDEA'),
     a: app("Arc"),
     p: app("Adobe Photoshop 2024"),
     f: app("Finder"),
-    g: app("ChatGPT"),
+    g: app("Google Gemini"),
     l: app("Calendar"),
+    v: app("Postman"),
     h: app("Photos"),
     z: app('zoom.us'),
     // m = "M"usic
     m: app("Spotify"),
+    k: app("TIDAL"),
     // x = "X"HR
-    x: app("Postman"),
+    x: app("Windows App"),
     // b = "B"rowse
-    b: {
+    s: {
       y: open("https://youtube.com"),
       m: open("https://maps.google.com"),
       e: open("https://mail.google.com"),
@@ -174,6 +206,9 @@ const rules: KarabinerRules[] = [
       o: open("raycast://extensions/stanislau/totp/get-otp"),
       d: open("raycast://extensions/raycast/system/toggle-system-appearance"),
       l: open("raycast://extensions/timothy_boye/open-folders/downloads"),
+      b: open("raycast://script-commands/xcode-run"),
+      v: open("raycast://script-commands/paste-one-line"),
+      h: open("raycast://extensions/Aayush9029/cleanshotx/capture-text"),
     },
     // w = "Window"
     w: {
