@@ -172,23 +172,22 @@ const rules: KarabinerRules[] = [
     t: app("ChatGPT"),
     q: app("iTerm"),
     e: app("Telegram 2"),
-    b: app("GarageBand"),
     // d: app('IntelliJ IDEA'),
     a: app("Arc"),
-    p: app("Adobe Photoshop 2024"),
+    p: app("Adobe Photoshop 2025"),
+    x: app("Adobe Photoshop 2025"),
     f: app("Finder"),
-    g: app("Google Gemini"),
+    g: app("Claude"),
     l: app("Calendar"),
     v: app("Postman"),
     h: app("Photos"),
     z: app('zoom.us'),
     // m = "M"usic
     m: app("Spotify"),
-    k: app("TIDAL"),
-    // x = "X"HR
-    x: app("Windows App"),
+    k: app("Ableton Live 12 Suite"),
     // b = "B"rowse
     s: {
+      d: open("raycast://script-commands/open-in-photoshop"),
       y: open("https://youtube.com"),
       m: open("https://maps.google.com"),
       e: open("https://mail.google.com"),
@@ -196,7 +195,7 @@ const rules: KarabinerRules[] = [
     r: {
       // po"M"odoro
       m: open("raycast://extensions/asubbotin/pomodoro/pomodoro-control-timer"),
-      e: open("raycast://extensions/bgnfu7re/craftdocs/search"),
+      e: open("raycast://extensions/raycast/navigation/search-menu-items"),
       c: open("raycast://extensions/mooxl/coffee/caffeinate"),
       x: open("raycast://extensions/mooxl/coffee/decaffeinate"),
       s: open("raycast://extensions/raycast/snippets/search-snippets"),
@@ -210,8 +209,9 @@ const rules: KarabinerRules[] = [
       v: open("raycast://script-commands/paste-one-line"),
       h: open("raycast://extensions/Aayush9029/cleanshotx/capture-text"),
     },
-    // w = "Window"
+    // w = "Window", tapped alone opens the Windows App
     w: {
+      __alone: app("Windows App"),
       equal_sign: open("-g raycast://extensions/raycast/window-management/make-larger"),
       hyphen: open("-g raycast://extensions/raycast/window-management/make-smaller"),
       l: open("-g raycast://extensions/raycast/window-management/almost-maximize"),

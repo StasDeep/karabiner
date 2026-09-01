@@ -11,6 +11,10 @@ export interface LayerCommand {
 type HyperKeySublayer = {
   // The ? is necessary, otherwise we'd have to define something for _every_ key code
   [key_code in KeyCode]?: LayerCommand;
+} & {
+  // Runs when the sublayer key is tapped on its own, i.e. Hyper + <sublayer key>
+  // released without any of the sublayer's own keys being pressed in between.
+  __alone?: LayerCommand;
 };
 
 /**
@@ -24,6 +28,7 @@ export function createHyperSubLayer(
   allSubLayerVariables: string[]
 ): Manipulator[] {
   const subLayerVariableName = generateSubLayerVariableName(sublayer_key);
+  const { __alone, ...subLayerCommands } = commands;
 
   return [
     // When Hyper + sublayer_key is pressed, set the variable to 1; on key_up, set it to 0 again
@@ -54,6 +59,10 @@ export function createHyperSubLayer(
           },
         },
       ],
+      // Tapping the sublayer key without following it up with one of the
+      // sublayer's own keys runs this instead, e.g. Hyper + W opens an app
+      // while Hyper + W + M still maximizes the window
+      ...(__alone ? { to_if_alone: __alone.to } : {}),
       // This enables us to press other sublayer keys in the current sublayer
       // (e.g. Hyper + O > M even though Hyper + M is also a sublayer)
       // basically, only trigger a sublayer if no other sublayer is active
@@ -75,9 +84,9 @@ export function createHyperSubLayer(
       ],
     },
     // Define the individual commands that are meant to trigger in the sublayer
-    ...(Object.keys(commands) as (keyof typeof commands)[]).map(
+    ...(Object.keys(subLayerCommands) as KeyCode[]).map(
       (command_key): Manipulator => ({
-        ...commands[command_key],
+        ...subLayerCommands[command_key],
         type: "basic" as const,
         from: {
           key_code: command_key,
