@@ -10,12 +10,23 @@ export interface Manipulator {
   to?: To[];
   to_after_key_up?: To[];
   to_if_alone?: To[];
+  to_delayed_action?: ToDelayedAction;
   parameters?: Parameters;
   conditions?: Conditions[];
 }
 
+export interface ToDelayedAction {
+  /** Fired once the delay passes without any other key being pressed */
+  to_if_invoked?: To[];
+  /** Fired instead when another key is pressed before the delay passes */
+  to_if_canceled?: To[];
+}
+
 export interface Parameters {
   "basic.simultaneous_threshold_milliseconds"?: number;
+  "basic.to_delayed_action_delay_milliseconds"?: number;
+  "basic.to_if_alone_timeout_milliseconds"?: number;
+  "basic.to_if_held_down_threshold_milliseconds"?: number;
 }
 
 type Conditions =
